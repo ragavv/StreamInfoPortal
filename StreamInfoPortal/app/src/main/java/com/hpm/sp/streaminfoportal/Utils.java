@@ -21,14 +21,12 @@ import java.util.TimeZone;
 
 public class Utils {
     public Boolean isConnectedToNetwork(Context context) {
-
-        /*ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-        Boolean isConnected = connectivityManager != null && (connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_MOBILE).getState() == NetworkInfo.State.CONNECTED || connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).getState() == NetworkInfo.State.CONNECTED);
-        if (!isConnected) {
-            Toast.makeText(context, "No internet connection", Toast.LENGTH_LONG).show();
-        }*/
-        Boolean isConnected = true;
-        return isConnected;
+        ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager != null) {
+            NetworkInfo activeNetwork = connectivityManager.getActiveNetworkInfo();
+            return activeNetwork != null && activeNetwork.isConnected();
+        }
+        return false;
     }
 
 

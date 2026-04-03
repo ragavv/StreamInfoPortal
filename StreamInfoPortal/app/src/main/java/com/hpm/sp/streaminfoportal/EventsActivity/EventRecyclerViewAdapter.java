@@ -81,7 +81,7 @@ public class EventRecyclerViewAdapter extends RecyclerView.Adapter<EventRecycler
     public void onBindViewHolder(final DataObjectHolder holder, final int position) {
         holder.nameLabel.setText(eventDataset.get(position).getNameText());
         holder.eventPlace.setText(eventDataset.get(position).getLocationText());
-        holder.eventDate.setText(new Utils().getGMTDateString(eventDataset.get(position).getDateText(), "dd-MMM-YYYY, hh:mm a"));
+        holder.eventDate.setText(new Utils().getGMTDateString(eventDataset.get(position).getDateText(), "dd-MMM-yyyy, hh:mm a"));
 
 
         holder.mBranchView.setOnClickListener(new View.OnClickListener() {

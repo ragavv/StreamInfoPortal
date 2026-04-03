@@ -36,6 +36,7 @@ import com.hpm.sp.streaminfoportal.Network.DatabaseHandler;
 import com.hpm.sp.streaminfoportal.Network.NetworkHelper;
 import com.hpm.sp.streaminfoportal.R;
 import com.hpm.sp.streaminfoportal.Utils;
+import com.hpm.sp.streaminfoportal.utils.PanchangaHelper;
 import com.rd.PageIndicatorView;
 
 import java.sql.SQLException;
@@ -251,7 +252,7 @@ public class EventActivity extends AppCompatActivity implements
         try {
             db = new DatabaseHandler(this);
         } catch (SQLException sqlEx) {
-
+            Log.e(TAG, "Error initializing database", sqlEx);
         }
         Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
         String date = utils.getDateWithMonthAndYear(calendar.getTime());
@@ -285,36 +286,17 @@ public class EventActivity extends AppCompatActivity implements
             {
                 PanchangaObject pObject = NetworkHelper.getPanchangaForToday(db, date);
                 mPachangaDate.setText("Date : " + date);
-                mPanchangaYear.setText(pObject.getSamvatsara());
-                mPanchangaAyana.setText(pObject.getAyana());
-                mPachangaRitu.setText(pObject.getRuthu());
-                mPachangaMonth.setText(pObject.getMaasa());
-                mPachangaPaksham.setText(pObject.getPaksha());
-                mPachangaTithi.setText(pObject.getThithi());
-                mPachangaVaara.setText(pObject.getVaasara());
-                mPachangaNakshatram.setText(pObject.getNakshathra());
-                mPachangaYoga.setText(pObject.getYoga());
-                mPachangaKarana.setText(pObject.getKarana());
-                mPachangaTEndTime.setText(pObject.gettEndTime());
-                mPachangaNEndTime.setText(pObject.getnEndTime());
-                mPachangaShThithi.setText(pObject.getShThithi());
-               // mPachangaRaahu.setText(pObject.getRaahu());
-               // mPachangaYama.setText(pObject.getYama());
-                mPachangaEvents.setText(pObject.getEvents());
-                YEndTime.setText(pObject.getyEndTime());
-                KEndTime.setText(pObject.getkEndTime());
-                ShTEndTime.setText(pObject.getShTEndTime());
-                //gulika.setText(pObject.getGulika());
-                SunRiseTime.setText(pObject.getSunriseTime());
-                maasaNiyamaka.setText(pObject.getMaasaNiyamaka());
-                //SunSetTime.setText(pObject.getSunsetTime());
-                //MoonRiseTime.setText(pObject.getMoonriseTime());
-                //MoonSetTime.setText(pObject.getMoonsetTime());
+                PanchangaHelper.bindPanchangaToViews(pObject,
+                        mPanchangaYear, mPanchangaAyana, mPachangaRitu,
+                        mPachangaMonth, mPachangaPaksham, mPachangaTithi,
+                        mPachangaVaara, mPachangaNakshatram, mPachangaYoga,
+                        mPachangaKarana, mPachangaTEndTime, mPachangaNEndTime,
+                        mPachangaShThithi, mPachangaEvents, YEndTime,
+                        KEndTime, ShTEndTime, SunRiseTime, maasaNiyamaka);
             }
-     }catch(ParseException ex)
-        {
+        } catch (ParseException ex) {
+            Log.e(TAG, "Error refreshing panchanga", ex);
         }
-
     }
 
     private void mapEvents() {

@@ -8,7 +8,7 @@ import android.support.v4.content.ContextCompat;
 import android.support.v7.app.ActionBar;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
-import android.text.InputType;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.MenuItem;
 import android.widget.LinearLayout;
@@ -39,7 +39,6 @@ public class AradhaneActivity extends AppCompatActivity {
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         this.getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        DatabaseHandler db = null;
         Drawable drawable = null;
         String colorString = "#FFFFFF";
         try {
@@ -115,7 +114,7 @@ public class AradhaneActivity extends AppCompatActivity {
             db.close();
 
         } catch (SQLException ex) {
-
+            Log.e(TAG, "Error loading aradhane data", ex);
         }
     }
 
