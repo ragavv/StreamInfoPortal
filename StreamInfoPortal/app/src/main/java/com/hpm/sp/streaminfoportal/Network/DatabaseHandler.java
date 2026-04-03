@@ -1,20 +1,27 @@
-package com.hpm.sp.streaminfoportal.Models;
+package com.hpm.sp.streaminfoportal.Network;
 
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.util.Log;
+
+import com.hpm.sp.streaminfoportal.Models.AradhaneDataObject;
+import com.hpm.sp.streaminfoportal.Models.EkadashiDataObject;
+import com.hpm.sp.streaminfoportal.Models.PanchangaObject;
+
 import java.util.List;
 import java.util.ArrayList;
 import java.io.*;
 import java.sql.SQLException;
-import android.text.Html;
 
 /**
  * Created by ragavendaran.v on 16/11/2016.
  */
 
 public class DatabaseHandler extends SQLiteOpenHelper {
+
+    private static final String TAG = DatabaseHandler.class.getSimpleName();
 
     // All Static variables
     // Database Version
@@ -65,9 +72,8 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     }
 
     private boolean checkDataBase() {
-
         File dbFile = new File(DB_PATH + DB_NAME);
-        return false;
+        return dbFile.exists();
        /* System.out.println(mContext.getDatabasePath(DB_NAME).getPath());
         SQLiteDatabase checkDb = null;
         String path = DB_PATH;
@@ -149,12 +155,58 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 panchangObj.setEvents(cursor.getString(19));
                 panchangObj.setRaahu(cursor.getString(12));
                 panchangObj.setYama(cursor.getString(13));
+                panchangObj.setyEndTime(cursor.getString(16));
+                panchangObj.setkEndTime(cursor.getString(17));
+                panchangObj.setShTEndTime(cursor.getString(20));
+                panchangObj.setSunriseTime(cursor.getString(21));
+                panchangObj.setMaasaNiyamaka(cursor.getString(22));
             } while (cursor.moveToNext());
-            // Select All Query
         }
         cursor.close();
         return panchangObj;
     }
 
+    public List<AradhaneDataObject> getAradhaneDetails() {
+        List<AradhaneDataObject> aradhaneList = new ArrayList<>();
+        String selectQuery = "SELECT * FROM aradhane";
+        SQLiteDatabase db = this.getWritableDatabase();
+        Cursor cursor = db.rawQuery(selectQuery, null);
+        if (cursor.moveToFirst()) {
+            do {
+                AradhaneDataObject aradhane = new AradhaneDataObject();
+                aradhane.setNameText(cursor.getString(1));
+                aradhane.setDateText(cursor.getString(2));
+                aradhaneList.add(aradhane);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return aradhaneList;
+    }
 
+    public List<EkadashiDataObject> getEkadashiDetails(String language) {
+        List<EkadashiDataObject> ekadashiList = new ArrayList<>();
+        String tableName = "ekadashi_" + language.toLowerCase();
+        String selectQuery = "SELECT * FROM " + tableName;
+        try {
+            SQLiteDatabase db = this.getWritableDatabase();
+            Cursor cursor = db.rawQuery(selectQuery, null);
+            if (cursor.moveToFirst()) {
+                do {
+                    EkadashiDataObject ekadashi = new EkadashiDataObject();
+                    ekadashi.setMaasaText(cursor.getString(1));
+                    ekadashi.setPakshaText(cursor.getString(2));
+                    ekadashi.setDashamiText(cursor.getString(3));
+                    ekadashi.setEkadashiText(cursor.getString(4));
+                    ekadashi.setDwadashiText(cursor.getString(5));
+                    ekadashi.setDarshaText(cursor.getString(6));
+                    ekadashi.setVishnuPanchakaText(cursor.getString(7));
+                    ekadashiList.add(ekadashi);
+                } while (cursor.moveToNext());
+            }
+            cursor.close();
+        } catch (Exception e) {
+            Log.e(TAG, "Error querying ekadashi table: " + tableName, e);
+        }
+        return ekadashiList;
+    }
 }

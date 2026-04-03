@@ -1,8 +1,6 @@
 package com.hpm.sp.streaminfoportal.Main;
 
-import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -50,6 +48,8 @@ import com.hpm.sp.streaminfoportal.Network.NetworkHelper;
 import com.hpm.sp.streaminfoportal.R;
 import com.hpm.sp.streaminfoportal.SplEvents.SplEventActivity;
 import com.hpm.sp.streaminfoportal.Utils;
+import com.hpm.sp.streaminfoportal.utils.IntentUtils;
+import com.hpm.sp.streaminfoportal.utils.PanchangaHelper;
 import com.hpm.sp.streaminfoportal.app.Config;
 import com.hpm.sp.streaminfoportal.service.MessageReceiver;
 import com.hpm.sp.streaminfoportal.utils.NotificationUtils;
@@ -259,7 +259,7 @@ public class MainActivity extends AppCompatActivity
         try {
             db = new DatabaseHandler(this);
         } catch (SQLException sqlEx) {
-
+            Log.e(TAG, "Error initializing database", sqlEx);
         }
         refreshPanchanga(db);
         refreshEvents();
@@ -360,96 +360,19 @@ public class MainActivity extends AppCompatActivity
             startActivity(viewEventsIntent);
 
         } else if (id == R.id.nav_pravachanas) {
-            //openNewActivity(PravachanaActivity.class);
-            String url = "https://www.youtube.com/channel/UCImc0ySbFzBIKwuztyEUG-w/videos";
-            //https://www.googleapis.com/youtube/v3/search?key=AIzaSyCxFBLqmxn4EFV4yu_PHArOTabQsg7QCWA&channelId=UCImc0ySbFzBIKwuztyEUG&part=snippet,id&order=date&maxResults=20"
-            try {
-                Intent i = new Intent("android.intent.action.MAIN");
-                i.setComponent(ComponentName.unflattenFromString("com.android.chrome/com.android.chrome.Main"));
-                i.addCategory("android.intent.category.LAUNCHER");
-                i.setData(Uri.parse(url));
-                startActivity(i);
-            } catch (ActivityNotFoundException e) {
-                // Chrome is not installed
-                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                startActivity(i);
-            }
-        } /*else if(id == R.id.nav_phone){
-            String number = "+919840174694";
-            Intent phoneIntent = new Intent(Intent.ACTION_CALL);
-            phoneIntent.setData(Uri.parse("tel:"+ number));
-            if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED) {
-                startActivity(phoneIntent);
-            }else
-            {
-                ActivityCompat.requestPermissions(this,
-                        new String[]{Manifest.permission.CALL_PHONE},
-                        MY_PERMISSIONS_REQUEST_CALL);
-                startActivity(phoneIntent);
-            }
-
-        }*/ else if (id == R.id.nav_paata) {
-            String url = "https://www.youtube.com/channel/UCmUHkSDsogUwCnuiZcjgnIA/videos";
-            try {
-                Intent i = new Intent("android.intent.action.MAIN");
-                i.setComponent(ComponentName.unflattenFromString("com.android.chrome/com.android.chrome.Main"));
-                i.addCategory("android.intent.category.LAUNCHER");
-                i.setData(Uri.parse(url));
-                startActivity(i);
-            } catch (ActivityNotFoundException e) {
-                // Chrome is not installed
-                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                startActivity(i);
-            }
+            IntentUtils.openUrlInBrowser(this, "https://www.youtube.com/channel/UCImc0ySbFzBIKwuztyEUG-w/videos");
+        } else if (id == R.id.nav_paata) {
+            IntentUtils.openUrlInBrowser(this, "https://www.youtube.com/channel/UCmUHkSDsogUwCnuiZcjgnIA/videos");
         } else if (id == R.id.nav_panchanga) {
             openNewActivity(EventActivity.class);
-        } /*else if (id == R.id.nav_mail) {
-            openNewActivity(ContactInfoActivity.class);
-        } else if (id == R.id.nav_branch) {
-            openNewActivity(BranchViewActivity.class);
-        } else if (id == R.id.nav_tatva) {
-            openNewActivity(TatvaArticlesActivity.class);
-        } */ else if (id == R.id.nav_ekadashi) {
+        } else if (id == R.id.nav_ekadashi) {
             openNewActivity(EkadashiActivity.class);
         } else if (id == R.id.nav_facebook) {
-            String url = "https://www.facebook.com/srividyashreeshatirtharu/";
-            try {
-                Intent i = new Intent("android.intent.action.MAIN");
-                i.setComponent(ComponentName.unflattenFromString("com.android.chrome/com.android.chrome.Main"));
-                i.addCategory("android.intent.category.LAUNCHER");
-                i.setData(Uri.parse(url));
-                startActivity(i);
-            } catch (ActivityNotFoundException e) {
-                // Chrome is not installed
-                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                startActivity(i);
-            }
+            IntentUtils.openUrlInBrowser(this, "https://www.facebook.com/srividyashreeshatirtharu/");
         } else if (id == R.id.nav_twitter) {
-            String url = "https://twitter.com/SrishaTirtha/";
-            try {
-                Intent i = new Intent("android.intent.action.MAIN");
-                i.setComponent(ComponentName.unflattenFromString("com.android.chrome/com.android.chrome.Main"));
-                i.addCategory("android.intent.category.LAUNCHER");
-                i.setData(Uri.parse(url));
-                startActivity(i);
-            } catch (ActivityNotFoundException e) {
-                // Chrome is not installed
-                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                startActivity(i);
-            }
+            IntentUtils.openUrlInBrowser(this, "https://twitter.com/SrishaTirtha/");
         } else if (id == R.id.nav_web) {
-            String url = "http://srivyasarajamathasosale.org";
-            try {
-                Intent i = new Intent("android.intent.action.MAIN");
-                i.setComponent(ComponentName.unflattenFromString("com.android.chrome/com.android.chrome.Main"));
-                i.addCategory("android.intent.category.LAUNCHER");
-                i.setData(Uri.parse(url));
-                startActivity(i);
-            } catch (ActivityNotFoundException e) {
-                // Chrome is not installed
-                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                startActivity(i);
-            }
+            IntentUtils.openUrlInBrowser(this, "http://srivyasarajamathasosale.org");
         }
         DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
         drawer.closeDrawer(GravityCompat.START);
@@ -485,36 +408,18 @@ public class MainActivity extends AppCompatActivity
                 }*/
                 //mPachangaDate.setText(utils.getDateWithMonth(todayDate));
                 dateDisplay.setText(utils.getDateWithMonth(todayDate));
-                mPanchangaYear.setText(pObject.getSamvatsara());
-                mPanchangaAyana.setText(pObject.getAyana());
-                mPachangaRitu.setText(pObject.getRuthu());
-                mPachangaMonth.setText(pObject.getMaasa());
-                mPachangaPaksham.setText(pObject.getPaksha());
-                mPachangaTithi.setText(pObject.getThithi());
-                mPachangaVaara.setText(pObject.getVaasara());
-                mPachangaNakshatram.setText(pObject.getNakshathra());
-                mPachangaYoga.setText(pObject.getYoga());
-                mPachangaKarana.setText(pObject.getKarana());
-                mPachangaTEndTime.setText(pObject.gettEndTime());
-                mPachangaNEndTime.setText(pObject.getnEndTime());
-                mPachangaShThithi.setText(pObject.getShThithi());
-                //mPachangaRaahu.setText(pObject.getRaahu());
-                //mPachangaYama.setText(pObject.getYama());
-                mPachangaEvents.setText(pObject.getEvents());
-                YEndTime.setText(pObject.getyEndTime());
-                KEndTime.setText(pObject.getkEndTime());
-                ShTEndTime.setText(pObject.getShTEndTime());
-                //gulika.setText(pObject.getGulika());
-                SunRiseTime.setText(pObject.getSunriseTime());
-                maasaNiyamaka.setText(pObject.getMaasaNiyamaka());
-                //SunSetTime.setText(pObject.getSunsetTime());
-                //MoonRiseTime.setText(pObject.getMoonriseTime());
-                //MoonSetTime.setText(pObject.getMoonsetTime());
+                PanchangaHelper.bindPanchangaToViews(pObject,
+                        mPanchangaYear, mPanchangaAyana, mPachangaRitu,
+                        mPachangaMonth, mPachangaPaksham, mPachangaTithi,
+                        mPachangaVaara, mPachangaNakshatram, mPachangaYoga,
+                        mPachangaKarana, mPachangaTEndTime, mPachangaNEndTime,
+                        mPachangaShThithi, mPachangaEvents, YEndTime,
+                        KEndTime, ShTEndTime, SunRiseTime, maasaNiyamaka);
 
                 panchaganaLoaded = true;
             }
         } catch (ParseException ex) {
-
+            Log.e(TAG, "Error refreshing panchanga", ex);
         }
 
     }

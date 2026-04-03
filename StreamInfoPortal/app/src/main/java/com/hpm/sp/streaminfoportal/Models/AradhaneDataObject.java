@@ -19,22 +19,22 @@ public class AradhaneDataObject implements Parcelable {
     @SerializedName("name")
     @Expose
     private String nameText;
-    @SerializedName("name")
-    @Expose
-    private String maasaText;
     @SerializedName("maasa")
     @Expose
-    private String pakshaText;
+    private String maasaText;
     @SerializedName("paksha")
     @Expose
-    private String thithiText;
+    private String pakshaText;
     @SerializedName("thithi")
     @Expose
-    private String brindavanaText;
+    private String thithiText;
     @SerializedName("brindavana")
     @Expose
-    private String dateText;
+    private String brindavanaText;
     @SerializedName("date")
+    @Expose
+    private String dateText;
+    @SerializedName("id")
     @Expose
     private String id;
 

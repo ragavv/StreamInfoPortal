@@ -107,12 +107,14 @@ public class NetworkHelper {
 
     public static void getAllEvents(String orderBy, String endTime, String currentTime, final ResponseInterface responseInterface) {
         Call<ResultDataObject> call = apiService.getAllEvents(orderBy, endTime, currentTime);
-
-
         call.enqueue(new Callback<ResultDataObject>() {
             @Override
             public void onResponse(Call<ResultDataObject> call, Response<ResultDataObject> response) {
-                responseInterface.onResponseFromServer(response.body().getEvent(), null);
+                if (response.body() != null) {
+                    responseInterface.onResponseFromServer(response.body().getEvent(), null);
+                } else {
+                    responseInterface.onResponseFromServer(null, new Exception("Response body is null"));
+                }
             }
 
             @Override
@@ -120,17 +122,18 @@ public class NetworkHelper {
                 responseInterface.onResponseFromServer(null, new Exception(t));
             }
         });
-
     }
 
     public static void getAllVideos(final ResponseInterface responseInterface) {
         Call<ResultDataObject> call = apiService.getAllVideos();
-
-
         call.enqueue(new Callback<ResultDataObject>() {
             @Override
             public void onResponse(Call<ResultDataObject> call, Response<ResultDataObject> response) {
-                responseInterface.onResponseFromServer(response.body().getVideos(), null);
+                if (response.body() != null) {
+                    responseInterface.onResponseFromServer(response.body().getVideos(), null);
+                } else {
+                    responseInterface.onResponseFromServer(null, new Exception("Response body is null"));
+                }
             }
 
             @Override
@@ -138,18 +141,18 @@ public class NetworkHelper {
                 responseInterface.onResponseFromServer(null, new Exception(t));
             }
         });
-
     }
 
     public static void getAllEPaathas(final ResponseInterface responseInterface) {
-
         Call<ResultDataObject> call = apiService.getAllVideos();
-
-
         call.enqueue(new Callback<ResultDataObject>() {
             @Override
             public void onResponse(Call<ResultDataObject> call, Response<ResultDataObject> response) {
-                responseInterface.onResponseFromServer(response.body().getVideos(), null);
+                if (response.body() != null) {
+                    responseInterface.onResponseFromServer(response.body().getVideos(), null);
+                } else {
+                    responseInterface.onResponseFromServer(null, new Exception("Response body is null"));
+                }
             }
 
             @Override
@@ -157,17 +160,18 @@ public class NetworkHelper {
                 responseInterface.onResponseFromServer(null, new Exception(t));
             }
         });
-
     }
 
     public static void getAllGurus(final ResponseInterface responseInterface) {
         Call<ResultDataObject> call = apiService.getAllGurus();
-
-
         call.enqueue(new Callback<ResultDataObject>() {
             @Override
             public void onResponse(Call<ResultDataObject> call, Response<ResultDataObject> response) {
-                responseInterface.onResponseFromServer(response.body().getGurus(), null);
+                if (response.body() != null) {
+                    responseInterface.onResponseFromServer(response.body().getGurus(), null);
+                } else {
+                    responseInterface.onResponseFromServer(null, new Exception("Response body is null"));
+                }
             }
 
             @Override
@@ -175,17 +179,18 @@ public class NetworkHelper {
                 responseInterface.onResponseFromServer(null, new Exception(t));
             }
         });
-
     }
 
     public static void getAllPanchangas(final ResponseInterface responseInterface) {
         Call<ResultDataObject> call = apiService.getAllPanchangas();
-
-
         call.enqueue(new Callback<ResultDataObject>() {
             @Override
             public void onResponse(Call<ResultDataObject> call, Response<ResultDataObject> response) {
-                responseInterface.onResponseFromServer(response.body().getPanchangas(), null);
+                if (response.body() != null) {
+                    responseInterface.onResponseFromServer(response.body().getPanchangas(), null);
+                } else {
+                    responseInterface.onResponseFromServer(null, new Exception("Response body is null"));
+                }
             }
 
             @Override
@@ -195,30 +200,15 @@ public class NetworkHelper {
         });
     }
 
-    public static PanchangaObject getPanchangaForToday(DatabaseHandler db, String date) throws ParseException{
-    try {
-        Log.d(TAG, "getPanchangaForToday: Querying for today's date : " + date);
-        //Call<ResultDataObject> call = apiService.getPanchangaForToday(date);
-
-       // SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy");
-        PanchangaObject pObject = db.getPanchangaForSelectedDate(date);
-        /*call.enqueue(new Callback<ResultDataObject>() {
-            @Override
-            public void onResponse(Call<ResultDataObject> call, Response<ResultDataObject> response) {
-                responseInterface.onResponseFromServer(response.body().getPanchangas(), null);
-            }
-
-            @Override
-            public void onFailure(Call<ResultDataObject> call, Throwable t) {
-                responseInterface.onResponseFromServer(null, new Exception(t));
-            }
-        });*/
-        return pObject;
-    }catch(Exception ex)
-    {
-
-    }
-    return null;
+    public static PanchangaObject getPanchangaForToday(DatabaseHandler db, String date) throws ParseException {
+        try {
+            Log.d(TAG, "getPanchangaForToday: Querying for today's date : " + date);
+            PanchangaObject pObject = db.getPanchangaForSelectedDate(date);
+            return pObject;
+        } catch (Exception ex) {
+            Log.e(TAG, "Error getting panchanga for date: " + date, ex);
+        }
+        return null;
     }
 
     public static List<AradhaneDataObject> getAradhaneDetails(DatabaseHandler db) throws Exception{
@@ -227,13 +217,15 @@ public class NetworkHelper {
 
     public static void getAllArticles(final ResponseInterface responseInterface) {
         Call<ResultDataObject> call = apiService.getAllArticles();
-
-
         call.enqueue(new Callback<ResultDataObject>() {
             @Override
             public void onResponse(Call<ResultDataObject> call, Response<ResultDataObject> response) {
-                Log.d(TAG, "onResponse: " + response.body());
-                responseInterface.onResponseFromServer(response.body().getArticles(), null);
+                if (response.body() != null) {
+                    Log.d(TAG, "onResponse: " + response.body());
+                    responseInterface.onResponseFromServer(response.body().getArticles(), null);
+                } else {
+                    responseInterface.onResponseFromServer(null, new Exception("Response body is null"));
+                }
             }
 
             @Override
@@ -245,13 +237,15 @@ public class NetworkHelper {
 
     public static void getAllEkadashis(final ResponseInterface responseInterface) {
         Call<ResultDataObject> call = apiService.getAllEkadashis();
-
-
         call.enqueue(new Callback<ResultDataObject>() {
             @Override
             public void onResponse(Call<ResultDataObject> call, Response<ResultDataObject> response) {
-                Log.d(TAG, "onResponse: " + response.body());
-                responseInterface.onResponseFromServer(response.body().getEkadashis(), null);
+                if (response.body() != null) {
+                    Log.d(TAG, "onResponse: " + response.body());
+                    responseInterface.onResponseFromServer(response.body().getEkadashis(), null);
+                } else {
+                    responseInterface.onResponseFromServer(null, new Exception("Response body is null"));
+                }
             }
 
             @Override
@@ -263,13 +257,15 @@ public class NetworkHelper {
 
     public static void getAllBranches(final ResponseInterface responseInterface) {
         Call<ResultDataObject> call = apiService.getAllBranches();
-
-
         call.enqueue(new Callback<ResultDataObject>() {
             @Override
             public void onResponse(Call<ResultDataObject> call, Response<ResultDataObject> response) {
-                Log.d(TAG, "onResponse: " + response.body());
-                responseInterface.onResponseFromServer(response.body().getBranches(), null);
+                if (response.body() != null) {
+                    Log.d(TAG, "onResponse: " + response.body());
+                    responseInterface.onResponseFromServer(response.body().getBranches(), null);
+                } else {
+                    responseInterface.onResponseFromServer(null, new Exception("Response body is null"));
+                }
             }
 
             @Override
